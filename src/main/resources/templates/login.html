@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | أثر</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            background: white;
+            width: 85%;
+            max-width: 380px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px #00000015;
+            text-align: center;
+        }
+
+        h1 {
+            color: #315b46;
+        }
+
+        p {
+            color: #777;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #315b46;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        a {
+            color: #315b46;
+            text-decoration: none;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>أثر ✨</h1>
+
+        <p>مرحبًا بعودتك إلى مساحتك الخاصة</p>
+
+        <p class="error" th:if="${param.error}">
+            اسم المستخدم أو كلمة المرور غير صحيحة
+        </p>
+
+        <p th:if="${param.logout}">
+            تم تسجيل الخروج بنجاح
+        </p>
+
+        <form action="/login" method="post">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <input type="text"
+                   name="username"
+                   placeholder="اسم المستخدم"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="كلمة المرور"
+                   required>
+
+            <button type="submit">
+                تسجيل الدخول
+            </button>
+
+        </form>
+
+        <p>
+            ليس لديك حساب؟
+            <a href="/register">إنشاء حساب</a>
+        </p>
+
+    </div>
+
+</body>
+</html>
