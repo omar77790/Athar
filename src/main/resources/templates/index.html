@@ -98,9 +98,32 @@
 
         </form>
 
-        <footer>
-            أثر | مساحة صغيرة لحكاياتك
-        </footer>
+
+<div class="diaries">
+
+    <h2>أثر أيامك 📖</h2>
+
+    <div th:each="diary : ${diaries}"
+         style="border:1px solid #ddd;
+                padding:15px;
+                margin-top:15px;
+                border-radius:12px;">
+
+        <h3 th:text="${diary.title}"></h3>
+
+        <p th:text="${diary.content}"
+           style="text-align:right;
+                  white-space:pre-wrap;">
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    أثر | مساحة صغيرة لحكاياتك
+</footer>
+
 
     </div>
 
