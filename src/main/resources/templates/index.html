@@ -30,8 +30,8 @@
         }
 
         p {
-            text-align: center;
             color: #777;
+            text-align: center;
         }
 
         input, textarea {
@@ -47,7 +47,6 @@
 
         textarea {
             min-height: 150px;
-            resize: vertical;
         }
 
         button {
@@ -61,8 +60,21 @@
             cursor: pointer;
         }
 
-        button:hover {
-            background: #244735;
+        .logout {
+            background: #777;
+            margin-top: 10px;
+        }
+
+        .diary {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 12px;
+        }
+
+        .diary p {
+            text-align: right;
+            white-space: pre-wrap;
         }
 
         footer {
@@ -75,58 +87,60 @@
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <h1>أثر ✨</h1>
+    <h1>أثر ✨</h1>
 
-        <p>كل يوم يترك فينا أثرًا يستحق أن يُكتب</p>
+    <p>كل يوم يترك فينا أثرًا يستحق أن يُكتب</p>
 
-        <form action="/save" method="post">
+    <form action="/save" method="post">
 
-            <input
-                type="text"
-                name="title"
-                placeholder="عنوان يومك..."
-                required>
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
 
-            <textarea
-                name="content"
-                placeholder="اكتب ما تريد أن تتذكره..."
-                required></textarea>
+        <input type="text"
+               name="title"
+               placeholder="عنوان يومك..."
+               required>
 
-            <button type="submit">حفظ يومياتي</button>
+        <textarea name="content"
+                  placeholder="اكتب ما تريد أن تتذكره..."
+                  required></textarea>
 
-        </form>
+        <button type="submit">حفظ يومياتي</button>
 
+    </form>
 
-<div class="diaries">
+    <div class="diaries">
 
-    <h2>أثر أيامك 📖</h2>
+        <h2>أثر أيامك 📖</h2>
 
-    <div th:each="diary : ${diaries}"
-         style="border:1px solid #ddd;
-                padding:15px;
-                margin-top:15px;
-                border-radius:12px;">
+        <div class="diary" th:each="diary : ${diaries}">
 
-        <h3 th:text="${diary.title}"></h3>
+            <h3 th:text="${diary.title}"></h3>
 
-        <p th:text="${diary.content}"
-           style="text-align:right;
-                  white-space:pre-wrap;">
-        </p>
+            <p th:text="${diary.content}"></p>
+
+        </div>
 
     </div>
+
+    <form action="/logout" method="post">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <button class="logout" type="submit">
+            تسجيل الخروج
+        </button>
+
+    </form>
+
+    <footer>أثر | مساحة صغيرة لحكاياتك</footer>
 
 </div>
 
-<footer>
-    أثر | مساحة صغيرة لحكاياتك
-</footer>
-
-
-    </div>
-
 </body>
 </html>
-
