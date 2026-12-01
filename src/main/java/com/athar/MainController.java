@@ -1,4 +1,5 @@
 
+
 package com.athar;
 
 import org.springframework.stereotype.Controller;
@@ -17,7 +18,8 @@ public class MainController {
     }
 
     @GetMapping("/")
-    public String home() {
+    public String home(Model model) {
+        model.addAttribute("diaries", diaryRepository.findAll());
         return "index";
     }
 
