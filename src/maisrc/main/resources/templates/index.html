@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أثر | يومياتنا</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f1eb;
+            color: #24352e;
+        }
+
+        header {
+            background: #24352e;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 36px;
+            margin: 0;
+        }
+
+        header p {
+            color: #d3dfd7;
+        }
+
+        main {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 17px;
+            resize: vertical;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        button {
+            width: 100%;
+            background: #24352e;
+            color: white;
+            border: none;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 12px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #40594c;
+        }
+
+        .note {
+            margin-top: 25px;
+            color: #777;
+            text-align: center;
+           }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>أثر</h1>
+    <p>مساحة تحفظ يومياتنا وذكرياتنا وإنجازاتنا</p>
+</header>
+
+<main>
+    <div class="card">
+        <h2>اكتب أثر يومك 🌱</h2>
+
+        <input type="text" placeholder="عنوان يومك">
+
+        <textarea placeholder="اكتب ما تريد أن يبقى من هذا اليوم..."></textarea>
+
+        <button>حفظ يومياتي</button>
+
+        <p class="note">
+            لكل يوم حكاية، ولكل حكاية أثر.
+        </p>
+    </div>
+</main>
+
+</body>
+</html>
