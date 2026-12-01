@@ -1,3 +1,4 @@
+
 package com.athar;
 
 import org.springframework.stereotype.Controller;
@@ -19,6 +20,11 @@ public class AuthController {
 
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+    }
+
+    @GetMapping("/login")
+    public String loginPage() {
+        return "login";
     }
 
     @GetMapping("/register")
